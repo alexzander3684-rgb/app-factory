@@ -7,10 +7,11 @@ app = FastAPI()
 
 # ENV VARS (set in Railway)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
 
 client = OpenAI(api_key=OPENAI_API_KEY)
-stripe.api_key = STRIPE_SECRET_KEY
+if STRIPE_SECRET_KEY:
+    stripe.api_key = STRIPE_SECRET_KEY
 
 # simple in-memory rate limit (upgrade later)
 USAGE = {}
